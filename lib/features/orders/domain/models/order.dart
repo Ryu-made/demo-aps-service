@@ -1,6 +1,7 @@
 enum OrderStatus { scheduled, inProgress, completed, delayed }
 
 extension OrderStatusJson on OrderStatus {
+  /*
   static OrderStatus fromString(String s) => switch (s) {
     'scheduled' => OrderStatus.scheduled,
     'inProgress' => OrderStatus.inProgress,
@@ -8,6 +9,7 @@ extension OrderStatusJson on OrderStatus {
     'delayed' => OrderStatus.delayed,
     _ => OrderStatus.scheduled,
   };
+  */
 
   String toJson() => name;
 }
@@ -29,7 +31,7 @@ class Order {
     id: json['id'] as String,
     itemName: json['item_name'] as String,
     quantity: json['quantity'] as int,
-    status: OrderStatusJson.fromString(json['status'] as String),
+    status: OrderStatus.values.byName(json['status'] as String),
   );
 
   Map<String, dynamic> toJson() => {
@@ -37,4 +39,18 @@ class Order {
     'quantity': quantity,
     'status': status.toJson(),
   };
+ 
+  Order copyWith({
+    String? id,
+    String? itemName,
+    int? quantity,
+    OrderStatus? status,
+  }) {
+    return Order(
+      id: id ?? this.id,
+      itemName: itemName ?? this.itemName,
+      quantity: quantity ?? this.quantity,
+      status: status ?? this.status,
+    );
+  }
 }

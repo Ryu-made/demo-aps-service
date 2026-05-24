@@ -1,17 +1,29 @@
 enum EquipmentStatus { running, stopped, maintenance }
 
-extension EquipmentStatusJson on EquipmentStatus {
-  static EquipmentStatus fromString(String s) => switch (s) {
-    'running' => EquipmentStatus.running,
-    'stopped' => EquipmentStatus.stopped,
-    'maintenance' => EquipmentStatus.maintenance,
-    _ => EquipmentStatus.stopped,
-  };
+class EquipmentCreate {
+  final String name;
+  final String category;
+  final EquipmentStatus status;
 
-  String toJson() => name;
+  const EquipmentCreate({
+    required this.name,
+    required this.category,
+    required this.status,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'category': category,
+    'status': status.name,
+  };
 }
 
 class Equipment {
+  final String id;
+  final String name;
+  final String category;
+  final EquipmentStatus status;
+
   const Equipment({
     required this.id,
     required this.name,
@@ -19,22 +31,18 @@ class Equipment {
     required this.status,
   });
 
-  final String id;
-  final String name;
-  final String category;
-  final EquipmentStatus status;
-
   factory Equipment.fromJson(Map<String, dynamic> json) => Equipment(
     id: json['id'] as String,
     name: json['name'] as String,
     category: json['category'] as String,
-    status: EquipmentStatusJson.fromString(json['status'] as String),
+    status: EquipmentStatus.values.byName(json['status'] as String),
   );
 
   Map<String, dynamic> toJson() => {
+    // 'id': id,
     'name': name,
     'category': category,
-    'status': status.toJson(),
+    'status': status.name,
   };
 
   Equipment copyWith({

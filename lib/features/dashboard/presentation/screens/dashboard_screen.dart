@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../orders/domain/models/order.dart';
 import '../../../orders/presentation/providers/order_list_provider.dart';
 import '../../../resources/domain/models/equipment.dart';
-import '../../../resources/presentation/providers/equipment_list_provider.dart';
 import '../providers/clock_provider.dart';
+import '../providers/equipment_status_provider.dart';
 import '../providers/dashboard_provider.dart';
 import '../widgets/kpi_card.dart';
 
@@ -360,7 +360,7 @@ class _EquipmentStatusCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
-    final async = ref.watch(equipmentListProvider);
+    final equipmentStatusAsync = ref.watch(equipmentStatusProvider);
 
     return Card(
       color: cs.surfaceContainerHigh,
@@ -379,7 +379,7 @@ class _EquipmentStatusCard extends ConsumerWidget {
               style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 16),
-            async.when(
+            equipmentStatusAsync.when(
               loading: () => const SizedBox(
                 height: 80,
                 child: Center(child: CircularProgressIndicator()),

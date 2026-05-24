@@ -21,6 +21,7 @@ Future<List<Order>> filteredOrders(Ref ref) async {
 
   if (filter == OrderFilter.all) return orders;
 
+  /*
   final targetStatus = switch (filter) {
     OrderFilter.scheduled => OrderStatus.scheduled,
     OrderFilter.inProgress => OrderStatus.inProgress,
@@ -28,6 +29,9 @@ Future<List<Order>> filteredOrders(Ref ref) async {
     OrderFilter.delayed => OrderStatus.delayed,
     _ => throw StateError('unreachable'),
   };
+  */
+  final targetStatus = OrderStatus.values.byName(filter.name);
+  
 
   return orders.where((o) => o.status == targetStatus).toList();
 }

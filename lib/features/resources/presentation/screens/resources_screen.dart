@@ -41,7 +41,7 @@ class _Header extends StatelessWidget {
         const Spacer(),
         ElevatedButton.icon(
           onPressed: () async {
-            final result = await showDialog<Equipment>(
+            final result = await showDialog<EquipmentCreate>(
               context: context,
               builder: (_) => EquipmentDialog(
                 existingEquipments:

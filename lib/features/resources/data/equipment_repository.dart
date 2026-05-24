@@ -27,9 +27,9 @@ class EquipmentRepository {
     }
   }
 
-  Future<Equipment> create(Equipment e) async {
+  Future<Equipment> create(EquipmentCreate c) async {
     try {
-      final res = await _dio.post('/equipment', data: e.toJson());
+      final res = await _dio.post('/equipment', data: c.toJson());
       return Equipment.fromJson(res.data as Map<String, dynamic>);
     } on DioException catch (e) {
       throw ApiException.fromDioException(e);

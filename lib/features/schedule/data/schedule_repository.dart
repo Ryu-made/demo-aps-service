@@ -10,8 +10,9 @@ class ScheduleRepository {
     try {
       final res = await _dio.get(
         '/schedule',
-        queryParameters:
-            equipmentId != null ? {'equipment_id': equipmentId} : null,
+        queryParameters: equipmentId != null
+            ? {'equipment_id': equipmentId}
+            : null,
       );
       return (res.data as List)
           .cast<Map<String, dynamic>>()
@@ -31,9 +32,9 @@ class ScheduleRepository {
     }
   }
 
-  Future<ScheduleEntry> create(ScheduleEntry e) async {
+  Future<ScheduleEntry> create(ScheduleEntryCreate c) async {
     try {
-      final res = await _dio.post('/schedule', data: e.toJson());
+      final res = await _dio.post('/schedule', data: c.toJson());
       return ScheduleEntry.fromJson(res.data as Map<String, dynamic>);
     } on DioException catch (e) {
       throw ApiException.fromDioException(e);

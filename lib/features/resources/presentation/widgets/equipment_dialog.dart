@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../domain/models/equipment.dart';
 
@@ -37,19 +36,10 @@ class _EquipmentDialogState extends State<EquipmentDialog> {
     super.dispose();
   }
 
-  String _generateId() {
-    if (widget.existingEquipments.isEmpty) return 'eq-001';
-    final maxNum = widget.existingEquipments
-        .map((e) => int.tryParse(e.id.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0)
-        .reduce(max);
-    return 'eq-${(maxNum + 1).toString().padLeft(3, '0')}';
-  }
-
   void _save() {
     if (!_formKey.currentState!.validate()) return;
     final result = widget.equipment == null
-        ? Equipment(
-            id: _generateId(),
+        ? EquipmentCreate(
             name: _nameController.text.trim(),
             category: _categoryController.text.trim(),
             status: _status,
